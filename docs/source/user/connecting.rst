@@ -75,7 +75,8 @@ Database lag
 ------------
 
 mwclient sends the `maxlag parameter`_ with its requests to ``api.php`` and
-``index.php``. When the database replication lag of the wiki is more than
+``index.php``. MediaWiki 1.27 and later uses it only for ``api.php`` requests.
+When the database replication lag of the wiki is more than
 this number of seconds, the wiki refuses the request. mwclient then waits
 and sends the request again. It waits at least for the time that the wiki
 asks for, and longer after each retry (``retry_timeout`` seconds more each
@@ -83,7 +84,8 @@ time). After ``max_retries`` retries, mwclient raises
 :class:`~mwclient.errors.MaximumRetriesExceeded`. This also applies to the
 requests that :class:`~mwclient.client.Site` makes when you create it.
 
-The default is 3 seconds. Use the ``max_lag`` argument to change it:
+The default is 3 seconds. The MediaWiki manual recommends 5 seconds for
+Wikimedia wikis. Use the ``max_lag`` argument to change it:
 
     >>> site = Site('test.wikipedia.org', max_lag=5)
 

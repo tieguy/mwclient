@@ -59,6 +59,7 @@ class Site:
             seconds, the wiki refuses the request, and mwclient waits and retries,
             up to `max_retries` times. Set to `None` to send no `maxlag` parameter,
             e.g. for interactive use. :meth:`raw_call` does not add the parameter.
+            MediaWiki 1.27 and later ignores `maxlag` on `index.php` calls.
             Consult the
             `documentation <https://www.mediawiki.org/wiki/Manual:Maxlag_parameter>`_ for
             more information. Defaults to `3`.
